@@ -1,104 +1,192 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Brother's Streetwear</title>
+  <title>Dies&Shyne — Streetwear</title>
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600&display=swap" rel="stylesheet">
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
-    body {
-      font-family: 'Inter', sans-serif;
-      background: linear-gradient(to right, #0f0f0f, #1c1c1c);
-      color: white;
+    :root{
+      --bg1:#0f0f10; --bg2:#111113; --accent1:#ff1cf7; --accent2:#21ffff;
     }
-    .glow {
-      animation: pulse 2s infinite;
-    }
-    @keyframes pulse {
-      0% { text-shadow: 0 0 5px #fff, 0 0 10px #f0f, 0 0 20px #f0f; }
-      50% { text-shadow: 0 0 15px #0ff, 0 0 25px #0ff, 0 0 35px #0ff; }
-      100% { text-shadow: 0 0 5px #fff, 0 0 10px #f0f, 0 0 20px #f0f; }
-    }
-    .floating {
-      animation: float 4s ease-in-out infinite;
-    }
-    @keyframes float {
-      0% { transform: translateY(0px); }
-      50% { transform: translateY(-10px); }
-      100% { transform: translateY(0px); }
-    }
-    .gradient-text {
-      background: linear-gradient(to right, #f0f, #0ff);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
+    html,body{height:100%;}
+    body{font-family:'Inter',sans-serif;background:radial-gradient(60% 60% at 10% 10%, #111 0%, #0b0b0b 100%);color:white;overflow-x:hidden}
+    /* Alive gradient blobs */
+    .blob{position:absolute;filter:blur(80px);opacity:.18;mix-blend-mode:screen;animation:drift 18s ease-in-out infinite alternate}
+    .blob.b1{background:conic-gradient(from 90deg,var(--accent1),transparent);width:520px;height:520px;top:-120px;left:-80px}
+    .blob.b2{background:conic-gradient(from 270deg,var(--accent2),transparent);width:520px;height:520px;bottom:-120px;right:-80px;animation-delay:2s}
+    @keyframes drift{0%{transform:translate(0,0) rotate(0)}50%{transform:translate(30px,-20px) rotate(40deg)}100%{transform:translate(-20px,40px) rotate(80deg)}}
+    /* Film grain */
+    .grain:before{content:"";position:fixed;inset:0;pointer-events:none;background:url('data:image/svg+xml;utf8,<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"120\" height=\"120\" viewBox=\"0 0 120 120\"><filter id=\"n\"><feTurbulence type=\"fractalNoise\" baseFrequency=\"0.8\" numOctaves=\"2\" stitchTiles=\"stitch\"/></filter><rect width=\"100%\" height=\"100%\" filter=\"url(%23n)\" opacity=\"0.08\"/></svg>');mix-blend-mode:overlay;animation:grainShift 1.5s steps(2) infinite}
+    @keyframes grainShift{0%{transform:translate(0,0)}100%{transform:translate(10px,-10px)}}
+    /* Glow text */
+    .glow{animation:glow 3s ease-in-out infinite}
+    @keyframes glow{0%{text-shadow:0 0 6px #fff,0 0 10px var(--accent1)}50%{text-shadow:0 0 16px #fff,0 0 26px var(--accent2)}100%{text-shadow:0 0 6px #fff,0 0 10px var(--accent1)}}
+    /* Marquee */
+    .marquee{--gap:2rem;display:flex;gap:var(--gap);overflow:hidden}
+    .marquee .track{display:flex;gap:var(--gap);animation:scroll 30s linear infinite}
+    @keyframes scroll{to{transform:translateX(-50%)}}
+    /* Card hover tilt */
+    .tilt{transform-style:preserve-3d;transition:transform .2s ease}
+    .tilt:hover{transform:perspective(900px) rotateX(var(--rx)) rotateY(var(--ry)) scale(1.02)}
+    .tilt .shine{position:absolute;inset:0;background:radial-gradient(circle at var(--mx) var(--my),rgba(255,255,255,.18),transparent 40%);opacity:0;transition:opacity .2s}
+    .tilt:hover .shine{opacity:1}
+    /* Reveal on scroll */
+    .reveal{opacity:0;transform:translateY(16px);transition:all .6s ease}
+    .reveal.visible{opacity:1;transform:none}
+    /* Cursor orb */
+    .orb{position:fixed;width:220px;height:220px;border-radius:50%;pointer-events:none;filter:blur(90px);opacity:.14;background:radial-gradient(circle,var(--accent2),transparent 60%);mix-blend-mode:screen;z-index:0}
   </style>
 </head>
+<body class="grain relative">
+  <!-- moving ambience -->
+  <div class="blob b1"></div>
+  <div class="blob b2"></div>
+  <div id="orb" class="orb"></div>
 
-<body class="min-h-screen flex flex-col overflow-x-hidden">
   <!-- Header -->
-  <header class="p-6 flex justify-between items-center bg-black bg-opacity-70 backdrop-blur sticky top-0 z-50 animate-fade-in">
-    <h1 class="text-3xl font-bold glow gradient-text">Street Legend</h1>
-    <nav class="space-x-4 text-white">
-      <a href="#shop" class="hover:text-fuchsia-400 transition">Shop</a>
-      <a href="#about" class="hover:text-cyan-400 transition">About</a>
-      <a href="#contact" class="hover:text-fuchsia-400 transition">Contact</a>
+  <header class="p-5 md:p-6 flex justify-between items-center bg-black/50 backdrop-blur sticky top-0 z-50 border-b border-white/10">
+    <div class="flex items-center gap-3">
+      <div class="w-9 h-9 rounded-full bg-gradient-to-tr from-fuchsia-500 to-cyan-400 animate-pulse"></div>
+      <h1 class="text-2xl md:text-3xl font-bold glow"><span class="tracking-wider">Dies&amp;Shyne</span></h1>
+    </div>
+    <nav class="hidden md:flex items-center gap-6 text-sm">
+      <a href="#shop" class="hover:text-fuchsia-300 transition">Shop</a>
+      <a href="#about" class="hover:text-cyan-300 transition">About</a>
+      <a href="#contact" class="hover:text-fuchsia-300 transition">Contact</a>
     </nav>
   </header>
 
-  <!-- Hero Section -->
-  <section class="text-center py-28 bg-gradient-to-b from-zinc-900 to-black relative overflow-hidden">
-    <div class="absolute w-96 h-96 bg-fuchsia-500 rounded-full blur-3xl opacity-20 animate-ping top-0 left-1/4"></div>
-    <div class="absolute w-96 h-96 bg-cyan-500 rounded-full blur-3xl opacity-20 animate-ping bottom-0 right-1/4"></div>
-    <h2 class="text-6xl font-bold mb-4 glow floating">Hats. Shirts. Hoodies.</h2>
-    <p class="text-lg mb-8 text-zinc-300 animate-pulse">Streetwear made for the bold. Limited drops. Always alive.</p>
-    <a href="#shop" class="bg-white text-black font-bold py-3 px-6 rounded-full hover:bg-zinc-300 transition hover:scale-105">Shop Now</a>
+  <!-- Marquee strip -->
+  <div class="marquee bg-zinc-900/60 border-y border-white/10 py-2">
+    <div class="track whitespace-nowrap">
+      <span class="text-xs tracking-widest">LIMITED DROP • NEXT RESTOCK FRIDAY • FREE SHIPPING $75+ • </span>
+      <span class="text-xs tracking-widest">DIES&SHYNE • STREETWEAR • HATS • TEES • HOODIES • </span>
+      <span class="text-xs tracking-widest">LIMITED DROP • NEXT RESTOCK FRIDAY • FREE SHIPPING $75+ • </span>
+      <span class="text-xs tracking-widest">DIES&SHYNE • STREETWEAR • HATS • TEES • HOODIES • </span>
+    </div>
+  </div>
+
+  <!-- Hero -->
+  <section class="relative overflow-hidden">
+    <div class="relative z-10 text-center px-6 py-24 md:py-28">
+      <h2 class="text-5xl md:text-7xl font-black mb-4 glow">Hats. Shirts. Hoodies.</h2>
+      <p class="text-zinc-300 max-w-2xl mx-auto mb-8">Where street meets shine. Limited drops. Timeless hustle.</p>
+      <a href="#shop" class="inline-block bg-white text-black font-bold py-3 px-7 rounded-full hover:scale-105 transition">Shop Now</a>
+    </div>
   </section>
 
   <!-- Products -->
-  <section id="shop" class="grid grid-cols-1 md:grid-cols-3 gap-8 px-6 py-20 bg-black">
-    <div class="bg-zinc-800 p-6 rounded-lg hover:scale-105 transition transform hover:shadow-xl floating">
-      <img src="https://via.placeholder.com/300x300?text=Hat" alt="Hat" class="mb-4 rounded">
-      <h3 class="text-xl font-bold">Signature Snapback</h3>
-      <p class="text-sm text-zinc-400">$29.99</p>
-    </div>
-    <div class="bg-zinc-800 p-6 rounded-lg hover:scale-105 transition transform hover:shadow-xl floating delay-100">
-      <img src="https://via.placeholder.com/300x300?text=Shirt" alt="Shirt" class="mb-4 rounded">
-      <h3 class="text-xl font-bold">OG Street Tee</h3>
-      <p class="text-sm text-zinc-400">$39.99</p>
-    </div>
-    <div class="bg-zinc-800 p-6 rounded-lg hover:scale-105 transition transform hover:shadow-xl floating delay-200">
-      <img src="https://via.placeholder.com/300x300?text=Hoodie" alt="Hoodie" class="mb-4 rounded">
-      <h3 class="text-xl font-bold">Heavyweight Hoodie</h3>
-      <p class="text-sm text-zinc-400">$59.99</p>
+  <section id="shop" class="relative px-6 md:px-10 py-16 md:py-20">
+    <h3 class="text-3xl md:text-4xl font-bold mb-6 reveal">New Arrivals</h3>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8">
+      <!-- Card 1 -->
+      <div class="relative bg-zinc-900/70 border border-white/10 rounded-2xl p-5 tilt reveal">
+        <div class="shine"></div>
+        <img src="https://images.unsplash.com/photo-1528701800489-20be3c2ea5fa?q=80&w=1200&auto=format&fit=crop" alt="Hat" class="mb-4 rounded-xl aspect-square object-cover">
+        <div class="flex items-center justify-between">
+          <div>
+            <h4 class="font-semibold">Signature Snapback</h4>
+            <p class="text-zinc-400 text-sm">$29.99</p>
+          </div>
+          <button class="add bg-white text-black text-sm font-semibold px-3 py-2 rounded-full">Add</button>
+        </div>
+      </div>
+      <!-- Card 2 -->
+      <div class="relative bg-zinc-900/70 border border-white/10 rounded-2xl p-5 tilt reveal">
+        <div class="shine"></div>
+        <img src="https://images.unsplash.com/photo-1520975916090-3105956dac38?q=80&w=1200&auto=format&fit=crop" alt="Shirt" class="mb-4 rounded-xl aspect-square object-cover">
+        <div class="flex items-center justify-between">
+          <div>
+            <h4 class="font-semibold">OG Street Tee</h4>
+            <p class="text-zinc-400 text-sm">$39.99</p>
+          </div>
+          <button class="add bg-white text-black text-sm font-semibold px-3 py-2 rounded-full">Add</button>
+        </div>
+      </div>
+      <!-- Card 3 -->
+      <div class="relative bg-zinc-900/70 border border-white/10 rounded-2xl p-5 tilt reveal">
+        <div class="shine"></div>
+        <img src="https://images.unsplash.com/photo-1520975961766-cd9f56f4019f?q=80&w=1200&auto=format&fit=crop" alt="Hoodie" class="mb-4 rounded-xl aspect-square object-cover">
+        <div class="flex items-center justify-between">
+          <div>
+            <h4 class="font-semibold">Heavyweight Hoodie</h4>
+            <p class="text-zinc-400 text-sm">$59.99</p>
+          </div>
+          <button class="add bg-white text-black text-sm font-semibold px-3 py-2 rounded-full">Add</button>
+        </div>
+      </div>
     </div>
   </section>
 
+  <!-- Banner Marquee -->
+  <div class="marquee bg-zinc-900/60 border-y border-white/10 py-2">
+    <div class="track whitespace-nowrap">
+      <span class="text-xs tracking-widest">🔥 NEW • SNAPBACKS • TEES • HOODIES • ACCESSORIES • </span>
+      <span class="text-xs tracking-widest">FOLLOW @DIESANDSHYNE • TAG #DIESANDSHYNE • </span>
+      <span class="text-xs tracking-widest">🔥 NEW • SNAPBACKS • TEES • HOODIES • ACCESSORIES • </span>
+      <span class="text-xs tracking-widest">FOLLOW @DIESANDSHYNE • TAG #DIESANDSHYNE • </span>
+    </div>
+  </div>
+
   <!-- About -->
-  <section id="about" class="px-6 py-24 text-center bg-gradient-to-b from-black to-zinc-900">
-    <h2 class="text-4xl font-bold mb-6 glow gradient-text">Born from the Block</h2>
-    <p class="max-w-2xl mx-auto text-zinc-400 leading-relaxed animate-fade-in">
-      This brand started in the city, built on hustle, loyalty, and creativity. Designed by real ones — for real ones.
-    </p>
+  <section id="about" class="px-6 md:px-10 py-20 bg-gradient-to-b from-transparent to-black/40">
+    <div class="max-w-3xl">
+      <h3 class="text-3xl md:text-4xl font-bold mb-4 reveal">Forged in the City</h3>
+      <p class="text-zinc-300 leading-relaxed reveal">Born in urban energy, built on hustle. Dies&Shyne blends clean silhouettes with loud details — made to move with you, day to night.</p>
+    </div>
   </section>
 
   <!-- Contact -->
-  <section id="contact" class="px-6 py-20 bg-black">
-    <h2 class="text-3xl font-bold text-center mb-6 glow gradient-text">Let’s Talk</h2>
-    <form class="max-w-lg mx-auto space-y-4 animate-fade-in">
-      <input type="text" placeholder="Name" class="w-full p-3 rounded bg-zinc-800 border border-zinc-600 text-white" />
-      <input type="email" placeholder="Email" class="w-full p-3 rounded bg-zinc-800 border border-zinc-600 text-white" />
-      <textarea placeholder="Message" rows="5" class="w-full p-3 rounded bg-zinc-800 border border-zinc-600 text-white"></textarea>
-      <button type="submit" class="bg-white text-black font-bold py-2 px-4 rounded hover:bg-zinc-300 transition hover:scale-105">Send</button>
-    </form>
+  <section id="contact" class="px-6 md:px-10 py-20">
+    <div class="max-w-xl">
+      <h3 class="text-3xl md:text-4xl font-bold mb-4 reveal">Let’s Talk</h3>
+      <form class="space-y-4 reveal">
+        <input type="text" placeholder="Name" class="w-full p-3 rounded bg-zinc-900/70 border border-white/10 text-white" />
+        <input type="email" placeholder="Email" class="w-full p-3 rounded bg-zinc-900/70 border border-white/10 text-white" />
+        <textarea placeholder="Message" rows="5" class="w-full p-3 rounded bg-zinc-900/70 border border-white/10 text-white"></textarea>
+        <button type="submit" class="bg-white text-black font-bold py-2 px-5 rounded-full hover:scale-105 transition">Send</button>
+      </form>
+    </div>
   </section>
 
   <!-- Footer -->
-  <footer class="text-center p-6 bg-zinc-900 text-zinc-500">
-    &copy; 2025 Street Legend. All rights reserved.
+  <footer class="text-center p-6 bg-zinc-950 text-zinc-500 border-t border-white/10">
+    &copy; 2025 Dies&Shyne. All rights reserved.
   </footer>
-</body>
 
+  <script>
+    // Cursor orb follows mouse
+    const orb = document.getElementById('orb');
+    window.addEventListener('pointermove', (e)=>{
+      const x = e.clientX - 110; const y = e.clientY - 110; // center
+      orb.style.transform = `translate3d(${x}px,${y}px,0)`;
+    });
+
+    // Tilt cards + highlight
+    document.querySelectorAll('.tilt').forEach(card=>{
+      card.addEventListener('mousemove', (e)=>{
+        const r = card.getBoundingClientRect();
+        const mx = e.clientX - r.left; const my = e.clientY - r.top;
+        const ry = ((mx / r.width) - .5) * 10 + 'deg';
+        const rx = -((my / r.height) - .5) * 10 + 'deg';
+        card.style.setProperty('--ry', ry);
+        card.style.setProperty('--rx', rx);
+        card.style.setProperty('--mx', mx + 'px');
+        card.style.setProperty('--my', my + 'px');
+      });
+      card.addEventListener('mouseleave', ()=>{
+        card.style.removeProperty('--ry');
+        card.style.removeProperty('--rx');
+      });
+    });
+
+    // Reveal on scroll
+    const io = new IntersectionObserver((entries)=>{
+      entries.forEach((e)=>{ if(e.isIntersecting){ e.target.classList.add('visible'); io.unobserve(e.target);} });
+    },{ threshold: .15 });
+    document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+  </script>
+</body>
 </html>
